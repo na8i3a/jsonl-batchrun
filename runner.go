@@ -118,6 +118,7 @@ func executeJob(ctx context.Context, command []string, j job) result {
 		return result{id: j.ID, err: err}
 	}
 	cmd.Stdin = bytes.NewReader(append(payload, '\n'))
+	cmd.Env = append(os.Environ(), "BATCHRUN_JOB_ID="+j.ID)
 	var buf bytes.Buffer
 	cmd.Stdout = &buf
 	cmd.Stderr = &buf
